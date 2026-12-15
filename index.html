@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dima · Web developer</title>
-<meta name="description" content="Dima, a web developer in Kyiv. Landing pages, business sites, online shops, dashboards and app prototypes.">
+<meta name="description" content="Dima, a web developer in Kyiv. Landing pages, business sites, online shops, dashboards, app prototypes and full-stack web apps.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -94,6 +94,15 @@ section{padding:96px 0}
 .open svg{width:16px;height:16px;transition:transform .25s}
 .work:hover .open svg{transform:translate(3px,-3px)}
 .note{color:var(--mute);font-size:14px;margin-top:22px}
+.fs-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:56px 0 22px}
+.fs-h h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,42px);line-height:1.05}
+.fs-h p{color:var(--mute);max-width:440px;font-size:15px}
+.grid.fs .work{grid-column:span 3}
+.stack{display:grid;gap:6px;margin:4px 0 2px;padding:12px 14px;border-radius:14px;background:var(--bg2);font-size:13.5px}
+.stack div{display:flex;gap:10px}
+.stack b{min-width:62px;color:var(--ink);font-weight:800}
+.stack span{color:var(--mute)}
+@media (max-width:960px){.grid.fs .work{grid-column:span 1}}
 
 /* services */
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
@@ -186,7 +195,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--mute);fo
   <p class="lead rv">I'm Dima, a web developer based in Kyiv. I design and build landing pages, business sites, online shops, dashboards and app prototypes for clients anywhere in the world.</p>
   <div class="cta rv"><a class="btn main" href="#work">See my work</a><a class="btn ghost" href="#contact">Tell me about your project</a></div>
   <div class="facts rv">
-    <div><b>5</b><span>live demo projects</span></div>
+    <div><b>7</b><span>projects, 2 of them full stack</span></div>
     <div><b>100%</b><span>hand-coded, no page builders</span></div>
     <div><b>2</b><span>themes in every build, light and dark</span></div>
     <div><b>UTC+2</b><span>Kyiv time zone</span></div>
@@ -199,7 +208,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--mute);fo
 </div></div>
 
 <section id="work"><div class="wrap">
-  <div class="sh rv"><div><span class="eyebrow">Selected work</span><h2>Five projects,<br><span class="it">five different jobs.</span></h2></div><p>Each one is a working demo you can open and click through, not a screenshot.</p></div>
+  <div class="sh rv"><div><span class="eyebrow">Selected work</span><h2>Seven projects,<br><span class="it">from landing page to full stack.</span></h2></div><p>Five working demos you can open and click through, plus two full-stack apps with their source code.</p></div>
   <div class="chips rv" role="group" aria-label="Filter projects">
     <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="site">Websites</button><button aria-pressed="false" data-f="shop">Online shop</button><button aria-pressed="false" data-f="data">Dashboard</button><button aria-pressed="false" data-f="app">App</button>
   </div>
@@ -266,6 +275,47 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--mute);fo
         <g fill="#7c5cff"><circle cx="125" cy="98" r="4"/><circle cx="125" cy="128" r="4" fill="#ff7ab6"/><circle cx="125" cy="158" r="4" fill="#ffd36b"/></g>
       </svg></a>
       <div class="wb"><span class="kind">App · Habit tracker</span><h3>Bloom</h3><p>Mobile app prototype: daily habits, streaks, progress charts, add and edit sheets, dark mode.</p><div class="tags"><span>Mobile first</span><span>Saves progress</span><span>Animations</span></div><a class="open" href="bloom/" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    </article>
+
+  </div>
+
+  <div class="fs-h rv"><div><span class="eyebrow">Full-stack builds</span><h3>Real apps, <span class="it">with a server and a database.</span></h3></div><p>Typed front end, back end, database, sign-in and automated tests. The full source code is open on GitHub.</p></div>
+  <div class="grid fs">
+
+    <article class="work rv" data-k="shop">
+      <a class="art" href="https://github.com/user302-bot/kiln-shop" target="_blank" rel="noopener" aria-label="View the Kiln and Co. full-stack shop on GitHub">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Preview of the Kiln and Co. full-stack shop with its admin panel"><rect width="320" height="200" fill="#1a1512"/>
+        <rect x="14" y="14" width="186" height="172" rx="12" fill="#fbf6ef"/><rect x="26" y="26" width="44" height="7" rx="3.5" fill="#2a1f19"/><rect x="150" y="25" width="38" height="10" rx="5" fill="#c8643b"/>
+        <rect x="26" y="44" width="76" height="70" rx="9" fill="#efe2cf"/><path d="M46 68h34v30a9 9 0 0 1-9 9H55a9 9 0 0 1-9-9z" fill="#c8643b"/><rect x="110" y="44" width="78" height="70" rx="9" fill="#efe2cf"/><path d="M124 82h50a25 20 0 0 1-50 0z" fill="#7f9c7a"/>
+        <g fill="#2a1f19"><rect x="26" y="122" width="54" height="6" rx="3" opacity=".8"/><rect x="110" y="122" width="48" height="6" rx="3" opacity=".8"/><rect x="26" y="134" width="26" height="6" rx="3" opacity=".4"/><rect x="110" y="134" width="26" height="6" rx="3" opacity=".4"/></g>
+        <rect x="26" y="152" width="162" height="22" rx="11" fill="#2a1f19"/><rect x="74" y="160" width="66" height="6" rx="3" fill="#fbf6ef"/>
+        <rect x="210" y="14" width="96" height="172" rx="12" fill="#241d19"/><rect x="220" y="26" width="40" height="6" rx="3" fill="#e08a5f"/>
+        <g fill="#f3efe7" opacity=".85"><rect x="220" y="44" width="36" height="16" rx="4"/><rect x="262" y="44" width="34" height="16" rx="4" opacity=".5"/></g>
+        <path d="M220 118 236 104 250 110 266 90 280 96 296 78" fill="none" stroke="#e08a5f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#f3efe7" opacity=".25"><rect x="220" y="134" width="76" height="6" rx="3"/><rect x="220" y="148" width="76" height="6" rx="3"/><rect x="220" y="162" width="56" height="6" rx="3"/></g>
+      </svg></a>
+      <div class="wb"><span class="kind">Full stack · Online shop</span><h3>Kiln &amp; Co. Shop</h3><p>The ceramics shop rebuilt as a real store: product database, server-side cart, discount codes, Stripe test checkout, orders and an admin panel with sales charts.</p>
+        <div class="stack"><div><b>Front</b><span>Next.js 16, React, TypeScript, Tailwind</span></div><div><b>Back</b><span>Server actions, Stripe, signed admin sessions</span></div><div><b>Data</b><span>SQLite or Turso with Drizzle ORM</span></div></div>
+        <div class="tags"><span>Payments</span><span>Admin panel</span><span>Tested</span></div><a class="open" href="https://github.com/user302-bot/kiln-shop" target="_blank" rel="noopener">View code on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    </article>
+
+    <article class="work rv" data-k="data">
+      <a class="art" href="https://github.com/user302-bot/callwise" target="_blank" rel="noopener" aria-label="View the Callwise full-stack dashboard on GitHub">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Preview of the Callwise full-stack dashboard with sign-in and API"><rect width="320" height="200" fill="#16131f"/>
+        <rect x="14" y="14" width="200" height="172" rx="12" fill="#f4f4f7"/><rect x="14" y="14" width="40" height="172" rx="12" fill="#fff"/><rect x="24" y="26" width="20" height="20" rx="6" fill="#6a4ce2"/>
+        <g fill="#191919" opacity=".16"><rect x="25" y="60" width="18" height="5" rx="2.5"/><rect x="25" y="74" width="18" height="5" rx="2.5"/><rect x="25" y="88" width="18" height="5" rx="2.5"/></g>
+        <g fill="#fff"><rect x="62" y="24" width="44" height="32" rx="8"/><rect x="112" y="24" width="44" height="32" rx="8"/><rect x="162" y="24" width="44" height="32" rx="8"/></g>
+        <g fill="#191919"><rect x="69" y="40" width="28" height="9" rx="3"/><rect x="119" y="40" width="24" height="9" rx="3"/><rect x="169" y="40" width="26" height="9" rx="3"/></g>
+        <rect x="62" y="64" width="144" height="70" rx="9" fill="#fff"/><path d="M72 120 92 108 112 114 132 94 152 100 172 84 196 90" fill="none" stroke="#257de0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="62" y="142" width="144" height="34" rx="9" fill="#fff"/><g fill="#6a4ce2"><rect x="70" y="150" width="14" height="8" rx="2" opacity=".3"/><rect x="86" y="150" width="14" height="8" rx="2" opacity=".7"/><rect x="102" y="150" width="14" height="8" rx="2"/><rect x="118" y="150" width="14" height="8" rx="2" opacity=".5"/><rect x="70" y="161" width="14" height="8" rx="2" opacity=".6"/><rect x="86" y="161" width="14" height="8" rx="2"/><rect x="102" y="161" width="14" height="8" rx="2" opacity=".4"/><rect x="118" y="161" width="14" height="8" rx="2" opacity=".8"/></g>
+        <rect x="224" y="14" width="82" height="172" rx="12" fill="#221d33"/>
+        <g font-family="ui-monospace,Menlo,monospace" font-size="9.5" fill="#bfb5ff"><text x="234" y="36">GET</text><text x="234" y="72">POST</text><text x="234" y="108">PATCH</text><text x="234" y="144">GET</text></g>
+        <g fill="#f3efe7" opacity=".55"><rect x="234" y="42" width="60" height="5" rx="2.5"/><rect x="234" y="78" width="54" height="5" rx="2.5"/><rect x="234" y="114" width="62" height="5" rx="2.5"/><rect x="234" y="150" width="48" height="5" rx="2.5"/></g>
+        <g fill="#00b894"><circle cx="292" cy="33" r="3.5"/><circle cx="292" cy="69" r="3.5"/><circle cx="292" cy="105" r="3.5"/><circle cx="292" cy="141" r="3.5"/></g>
+      </svg></a>
+      <div class="wb"><span class="kind">Full stack · SaaS dashboard</span><h3>Callwise App</h3><p>The analytics dashboard as a working product: sign-in with admin and viewer roles, a REST API over 30,000 calls, filters, call transcripts, CSV export and campaign management.</p>
+        <div class="stack"><div><b>Front</b><span>React, TypeScript, Vite, TanStack Query, Recharts</span></div><div><b>Back</b><span>Node, Hono REST API, Zod, JWT sessions</span></div><div><b>Data</b><span>SQLite or Turso with Drizzle ORM</span></div></div>
+        <div class="tags"><span>Auth and roles</span><span>REST API</span><span>Tested</span></div><a class="open" href="https://github.com/user302-bot/callwise" target="_blank" rel="noopener">View code on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
     </article>
 
   </div>
