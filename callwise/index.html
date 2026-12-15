@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Callwise · Voice bot analytics</title>
+<meta name="description" content="Concept analytics dashboard for an AI voice bot that calls leads. Simulated data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --page:#f4f4f7; --surface:#ffffff; --text:#191919; --text2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+  --ring:rgba(11,11,11,.10); --soft:#f2f1f6; --brand:#6a4ce2; --brand-ink:#ffffff; --up:#006c10; --down:#c22f30;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600;
+  --good:#0aac23; --warn:#fbb315; --serious:#f18a59; --crit:#dc3c3d;
+  --r:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --page:#0b0b0b; --surface:#191919; --text:#efefef; --text2:#9c9c9c; --grid:#303030; --axis:#474747;
+    --ring:rgba(255,255,255,.10); --soft:#222126; --brand:#9887ef; --brand-ink:#0b0b0b; --up:#53c556; --down:#eb6263;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#0b0b0b; --surface:#191919; --text:#efefef; --text2:#9c9c9c; --grid:#303030; --axis:#474747;
+  --ring:rgba(255,255,255,.10); --soft:#222126; --brand:#9887ef; --brand-ink:#0b0b0b; --up:#53c556; --down:#eb6263;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05;
+}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--text);-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--ring);padding:22px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;background:var(--surface)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;white-space:nowrap}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center;flex:none}
+.logo i svg{width:18px;height:18px}
+.side a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:var(--text2);text-decoration:none;font-weight:500}
+.side a svg{width:18px;height:18px;flex:none}
+.side a[aria-current]{background:var(--soft);color:var(--text)}
+.side{display:grid;gap:2px}
+.plan{margin-top:auto;background:var(--soft);border-radius:14px;padding:14px;font-size:13px;color:var(--text2)}
+.plan b{color:var(--text);display:block;margin-bottom:4px}
+.bar{height:6px;border-radius:6px;background:var(--grid);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:72%;background:var(--brand);border-radius:6px}
+main{padding:26px 28px 40px;min-width:0}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:24px;letter-spacing:-.01em}
+.sim{font-size:12.5px;font-weight:600;color:var(--text2);background:var(--soft);border:1px solid var(--ring);border-radius:999px;padding:3px 10px}
+.sp{flex:1}
+.ib{height:38px;min-width:38px;border-radius:10px;border:1px solid var(--ring);background:var(--surface);display:inline-grid;place-items:center}
+.ib svg{width:18px;height:18px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:9px;font-weight:500;color:var(--text2)}
+.seg button[aria-pressed=true]{background:var(--soft);color:var(--text);font-weight:600}
+.filters select{height:40px;border:1px solid var(--ring);background:var(--surface);border-radius:12px;padding:0 12px}
+.filters .note{font-size:13px;color:var(--text2)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:var(--r);padding:18px;min-width:0;transition:opacity .2s}
+.kpi span{font-size:13px;color:var(--text2);font-weight:500}
+.kpi b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;margin:4px 0 2px}
+.kpi small{font-size:12.5px;color:var(--text2);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.kpi .d{font-weight:600;display:inline-flex;align-items:center;gap:2px}
+.kpi .d.up{color:var(--up)} .kpi .d.down{color:var(--down)}
+.kpi .d svg{width:12px;height:12px}
+.row{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:16px}
+.ch{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
+.ch h2{font-size:16px;font-weight:600}
+.ch p{font-size:13px;color:var(--text2)}
+.tv{border:1px solid var(--ring);background:none;border-radius:8px;font-size:12.5px;padding:4px 9px;color:var(--text2);white-space:nowrap}
+.tv[aria-pressed=true]{background:var(--soft);color:var(--text)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--text2);margin:6px 0 4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .ln{width:14px;height:2px;border-radius:2px;display:inline-block}
+.legend .bx{width:10px;height:10px;border-radius:3px;display:inline-block}
+.viz{position:relative}
+.viz svg{display:block;width:100%;overflow:visible}
+.viz text{font-family:inherit}
+.tick{font-size:11.5px;fill:var(--text2);font-variant-numeric:tabular-nums}
+.gl{stroke:var(--grid);stroke-width:1}
+.base{stroke:var(--axis);stroke-width:1}
+.hit{fill:transparent}
+.seg-r{transition:opacity .15s}
+.seg-r:hover,.seg-r:focus{opacity:.82;outline:none}
+.cell{transition:opacity .15s;stroke:var(--surface);stroke-width:2}
+.cell:hover,.cell:focus{stroke:var(--text);outline:none}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--ring);box-shadow:0 10px 30px -12px rgba(0,0,0,.35);border-radius:12px;padding:10px 12px;font-size:12.5px;min-width:150px;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;z-index:5}
+.tip.on{opacity:1;transform:none}
+.tip .tt{color:var(--text2);margin-bottom:6px}
+.tip .tr{display:flex;align-items:center;gap:8px;margin-top:3px}
+.tip .tr i{width:12px;height:2px;border-radius:2px;flex:none}
+.tip .tr b{font-weight:700;font-variant-numeric:tabular-nums}
+.tip .tr span{color:var(--text2)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:600;color:var(--text2);font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--grid)}
+td{padding:9px 10px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+td.n,th.n{text-align:right}
+.tblwrap{overflow:auto;max-height:340px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12.5px;white-space:nowrap}
+.badge svg{width:14px;height:14px;flex:none}
+.hm-wrap{overflow-x:auto}
+.hm-leg{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);margin-top:8px}
+.hm-leg i{width:120px;height:8px;border-radius:4px;display:block}
+footer{font-size:12.5px;color:var(--text2);margin-top:22px}
+.menu{display:none}
+@media (max-width:1180px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:980px){
+  .app{grid-template-columns:1fr}
+  aside{display:none}
+  .menu{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;white-space:nowrap}
+  .row{grid-template-columns:1fr}
+  main{padding:18px 16px 32px}
+}
+@media (max-width:620px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi b{font-size:23px}
+  .card{padding:14px}
+  .top h1{font-size:20px;flex-basis:100%;order:3}
+  .seg button{padding:7px 10px}
+  .filters select{flex:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.seg-r,.cell{forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside aria-label="Sidebar">
+    <div class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></i>Callwise</div>
+    <nav class="side" aria-label="Main">
+      <a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4v3h6V4zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a href="#calls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Calls</a>
+      <a href="#outcomes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg>Campaigns</a>
+      <a href="#hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Best hours</a>
+    </nav>
+    <div class="plan"><b>Minutes used</b>7,200 of 10,000 this month<div class="bar"><i></i></div></div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <span class="menu"><span class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></i>Callwise</span></span>
+      <h1>Voice bot overview</h1>
+      <span class="sim">Simulated data</span>
+      <span class="sp"></span>
+      <button class="ib" id="theme" aria-label="Switch colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filters">
+      <div class="seg" id="range" role="group" aria-label="Date range">
+        <button data-r="7">7 days</button><button data-r="30" aria-pressed="true">30 days</button><button data-r="90">90 days</button>
+      </div>
+      <label class="sr" for="camp" style="position:absolute;left:-9999px">Campaign</label>
+      <select id="camp"><option value="all">All campaigns</option></select>
+      <span class="note" id="periodNote"></span>
+    </div>
+
+    <section class="kpis" id="kpis" aria-label="Key numbers"></section>
+
+    <div class="row">
+      <section class="card" id="calls">
+        <div class="ch"><div><h2>Calls per day</h2><p>Dialled vs answered by a person</p></div><button class="tv" data-tv="line" aria-pressed="false">Table</button></div>
+        <div class="legend" id="lineLeg"></div>
+        <div class="viz" id="line"></div>
+      </section>
+      <section class="card" id="outcomes">
+        <div class="ch"><div><h2>Outcomes by campaign</h2><p>Share of all dialled calls</p></div><button class="tv" data-tv="bars" aria-pressed="false">Table</button></div>
+        <div class="legend" id="barLeg"></div>
+        <div class="viz" id="bars"></div>
+      </section>
+    </div>
+
+    <div class="row">
+      <section class="card" id="hours">
+        <div class="ch"><div><h2>When people pick up</h2><p>Answer rate by weekday and hour, local time</p></div><button class="tv" data-tv="heat" aria-pressed="false">Table</button></div>
+        <div class="viz hm-wrap" id="heat"></div>
+        <div class="hm-leg"><span>Lower</span><i id="hmGrad"></i><span>Higher</span></div>
+      </section>
+      <section class="card">
+        <div class="ch"><div><h2>Latest calls</h2><p>Most recent 8 in this view</p></div></div>
+        <div class="tblwrap" id="recent"></div>
+      </section>
+    </div>
+
+    <footer>Callwise is a concept project for a portfolio. The company, campaigns and every number on this page are simulated; no real calls or people are shown.</footer>
+  </main>
+</div>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const pct = n => (n * 100).toFixed(1) + '%';
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  /* theme */
+  const root = document.documentElement;
+  $('theme').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark'; render();
+  });
+  if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => render());
+
+  /* simulated data: fixed seed so it looks the same every visit */
+  let seed = 20261215; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const CAMPS = [
+    { id: 'dental', name: 'Dental check-ups', base: 520, ans: .46, book: .21, cb: .17 },
+    { id: 'solar', name: 'Solar quotes', base: 860, ans: .38, book: .12, cb: .22 },
+    { id: 'renew', name: 'Insurance renewals', base: 640, ans: .52, book: .27, cb: .14 }
+  ];
+  CAMPS.forEach(c => $('camp').insertAdjacentHTML('beforeend', `<option value="${c.id}">${c.name}</option>`));
+  const DAYS = 180, today = new Date(); today.setHours(12, 0, 0, 0);
+  const wk = [.35, 1.05, 1.1, 1.08, 1.04, .96, .45];             // Sun..Sat
+  const HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
+  const hourAns = [.82, .95, 1, .86, .74, .88, .97, 1.04, 1.12, 1.16, 1.02];
+  const data = {};
+  CAMPS.forEach(c => {
+    data[c.id] = [];
+    for (let i = 0; i < DAYS; i++) {
+      const d = new Date(today); d.setDate(d.getDate() - (DAYS - 1 - i));
+      const trend = .78 + .32 * i / DAYS, n = rnd();
+      const calls = Math.round(c.base * wk[d.getDay()] * trend * (.86 + .28 * n));
+      const ansRate = Math.min(.8, c.ans * (.9 + .2 * rnd()) * (1 + .1 * i / DAYS));
+      const ans = Math.round(calls * ansRate);
+      const booked = Math.round(ans * c.book * (.85 + .3 * rnd()) * (1 + .15 * i / DAYS));
+      const cb = Math.round(ans * c.cb * (.85 + .3 * rnd()));
+      const aht = 95 + 50 * rnd() + (c.id === 'solar' ? 25 : 0);
+      data[c.id].push({ d, calls, ans, booked, cb, notint: ans - booked - cb, vm: calls - ans, aht });
+    }
+  });
+  const ago = m => { const t = new Date(Date.now() - m * 60000); return t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); };
+  const recentAll = Array.from({ length: 24 }, (_, i) => { const c = CAMPS[Math.floor(rnd() * 3)], r = rnd(); return { c, min: 2 + i * 7 + Math.floor(rnd() * 5), dur: r < .3 ? 0 : 40 + Math.floor(rnd() * 220), out: r < .3 ? 'vm' : r < .52 ? 'booked' : r < .7 ? 'cb' : 'notint', tail: String(1000 + Math.floor(rnd() * 8999)) }; });
+
+  /* state */
+  let range = 30, camp = 'all';
+  const tv = { line: false, bars: false, heat: false };
+  const SER = () => ({ calls: ['Dialled', css('--s1')], ans: ['Answered', css('--s2')] });
+  const OUT = () => [['booked', 'Booked', css('--s1')], ['cb', 'Callback', css('--s2')], ['notint', 'Not interested', css('--s3')], ['vm', 'No answer or voicemail', css('--s4')]];
+  const sumDays = (ids, from, to) => { const out = []; for (let i = from; i < to; i++) { const o = { d: data[ids[0]][i].d, calls: 0, ans: 0, booked: 0, cb: 0, notint: 0, vm: 0, ahtW: 0 }; ids.forEach(id => { const x = data[id][i]; ['calls', 'ans', 'booked', 'cb', 'notint', 'vm'].forEach(k => o[k] += x[k]); o.ahtW += x.aht * x.ans; }); out.push(o); } return out; };
+  const total = days => days.reduce((a, x) => { ['calls', 'ans', 'booked', 'cb', 'notint', 'vm', 'ahtW'].forEach(k => a[k] = (a[k] || 0) + x[k]); return a; }, {});
+
+  /* tooltip */
+  const tip = $('tip');
+  const showTip = (host, x, y, title, rows) => {
+    tip.replaceChildren();
+    const t = document.createElement('div'); t.className = 'tt'; t.textContent = title; tip.appendChild(t);
+    rows.forEach(([label, value, color]) => { const r = document.createElement('div'); r.className = 'tr'; const i = document.createElement('i'); i.style.background = color; const b = document.createElement('b'); b.textContent = value; const s = document.createElement('span'); s.textContent = label; r.append(i, b, s); tip.appendChild(r); });
+    const hb = host.getBoundingClientRect(); tip.classList.add('on');
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let left = hb.left + window.scrollX + x + 14, top = hb.top + window.scrollY + y - h - 10;
+    if (left + w > window.scrollX + document.documentElement.clientWidth - 8) left = hb.left + window.scrollX + x - w - 14;
+    if (top < window.scrollY + 4) top = hb.top + window.scrollY + y + 16;
+    tip.style.left = Math.max(window.scrollX + 6, left) + 'px'; tip.style.top = top + 'px';
+  };
+  const hideTip = () => tip.classList.remove('on');
+
+  const legend = (box, items, kind) => { box.replaceChildren(); items.forEach(([label, color]) => { const s = document.createElement('span'); const k = document.createElement('i'); k.className = kind; k.style.background = color; s.append(k, document.createTextNode(label)); box.appendChild(s); }); };
+  const table = (host, head, rows, numFrom = 1) => {
+    const t = document.createElement('table'), th = t.createTHead().insertRow();
+    head.forEach((h, i) => { const c = document.createElement('th'); c.textContent = h; if (i >= numFrom) c.className = 'n'; th.appendChild(c); });
+    const tb = t.createTBody(); rows.forEach(r => { const tr = tb.insertRow(); r.forEach((v, i) => { const c = tr.insertCell(); c.textContent = v; if (i >= numFrom) c.className = 'n'; }); });
+    const w = document.createElement('div'); w.className = 'tblwrap'; w.appendChild(t); host.replaceChildren(w);
+  };
+  const niceMax = v => { const p = Math.pow(10, Math.floor(Math.log10(v))); const m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; };
+  const dShort = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+  /* line chart */
+  const drawLine = days => {
+    const host = $('line'), S = SER();
+    legend($('lineLeg'), Object.values(S), 'ln');
+    if (tv.line) { table(host, ['Date', 'Dialled', 'Answered', 'Answer rate'], days.slice().reverse().map(x => [dShort(x.d), fmt(x.calls), fmt(x.ans), pct(x.ans / x.calls)])); return; }
+    const W = Math.max(280, host.clientWidth), H = W < 500 ? 220 : 260, m = { l: 44, r: 78, t: 12, b: 26 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const ymax = niceMax(Math.max(...days.map(x => x.calls)) * 1.05);
+    const X = i => m.l + (days.length === 1 ? iw / 2 : i * iw / (days.length - 1)), Y = v => m.t + ih - v / ymax * ih;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `Line chart of dialled and answered calls per day over the last ${days.length} days` });
+    for (let k = 0; k <= 4; k++) { const v = ymax * k / 4, y = Y(v); el('line', { x1: m.l, x2: m.l + iw, y1: y, y2: y, class: k ? 'gl' : 'base' }, svg); const t = el('text', { x: m.l - 8, y: y + 4, 'text-anchor': 'end', class: 'tick' }, svg); t.textContent = v >= 1000 ? (v / 1000) + 'k' : v; }
+    const nT = W < 500 ? 3 : 5; for (let k = 0; k < nT; k++) { const i = Math.round(k * (days.length - 1) / (nT - 1)); const t = el('text', { x: X(i), y: H - 6, 'text-anchor': k === 0 ? 'start' : k === nT - 1 ? 'end' : 'middle', class: 'tick' }, svg); t.textContent = dShort(days[i].d); }
+    const ends = [];
+    Object.entries(S).forEach(([k, [label, color]]) => {
+      el('path', { d: days.map((x, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x[k]).toFixed(1)).join(''), fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      ends.push({ y: Y(days[days.length - 1][k]), label, color });
+    });
+    ends.sort((a, b) => a.y - b.y); if (ends[1].y - ends[0].y < 16) { const mid = (ends[0].y + ends[1].y) / 2; ends[0].y = mid - 8; ends[1].y = mid + 8; }
+    ends.forEach(e => { const t = el('text', { x: m.l + iw + 8, y: e.y + 4, class: 'tick', style: 'fill:var(--text)' }, svg); t.textContent = e.label; });
+    const cross = el('line', { y1: m.t, y2: m.t + ih, stroke: css('--axis'), 'stroke-width': 1, visibility: 'hidden' }, svg);
+    const dots = Object.values(S).map(([, c]) => el('circle', { r: 4.5, fill: c, stroke: css('--surface'), 'stroke-width': 2, visibility: 'hidden' }, svg));
+    const hit = el('rect', { x: m.l, y: m.t, width: iw, height: ih, class: 'hit', tabindex: 0, 'aria-label': 'Hover or use arrow keys to read daily values' }, svg);
+    let cur = days.length - 1;
+    const show = i => { cur = i; const x = X(i), d = days[i]; cross.setAttribute('x1', x); cross.setAttribute('x2', x); cross.setAttribute('visibility', 'visible'); Object.keys(S).forEach((k, j) => { dots[j].setAttribute('cx', x); dots[j].setAttribute('cy', Y(d[k])); dots[j].setAttribute('visibility', 'visible'); });
+      showTip(host, x * host.clientWidth / W, Y(d.calls) * host.clientWidth / W, d.d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }), [[S.calls[0], fmt(d.calls), S.calls[1]], [S.ans[0], fmt(d.ans), S.ans[1]], ['Answer rate', pct(d.ans / d.calls), 'transparent']]); };
+    const hide = () => { cross.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); hideTip(); };
+    hit.addEventListener('pointermove', e => { const b = svg.getBoundingClientRect(); const px = (e.clientX - b.left) * W / b.width; show(Math.max(0, Math.min(days.length - 1, Math.round((px - m.l) / iw * (days.length - 1))))); });
+    hit.addEventListener('pointerleave', hide); hit.addEventListener('blur', hide);
+    hit.addEventListener('focus', () => show(cur));
+    hit.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); show(Math.max(0, cur - 1)); } if (e.key === 'ArrowRight') { e.preventDefault(); show(Math.min(days.length - 1, cur + 1)); } });
+    host.replaceChildren(svg);
+  };
+
+  /* 100% stacked bars, one per campaign */
+  const drawBars = (from, to) => {
+    const host = $('bars'), O = OUT();
+    legend($('barLeg'), O.map(o => [o[1], o[2]]), 'bx');
+    const rows = (camp === 'all' ? CAMPS : CAMPS.filter(c => c.id === camp)).map(c => ({ c, t: total(sumDays([c.id], from, to)) }));
+    if (tv.bars) { table(host, ['Campaign', ...O.map(o => o[1])], rows.map(r => [r.c.name, ...O.map(o => pct(r.t[o[0]] / r.t.calls))])); return; }
+    const W = Math.max(260, host.clientWidth), bh = 26, gap = 44, top = 20, H = top + rows.length * (bh + gap) - 10;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Stacked bars: share of outcomes for each campaign' });
+    rows.forEach((r, ri) => {
+      const y = top + ri * (bh + gap);
+      const lab = el('text', { x: 0, y: y - 8, style: 'fill:var(--text);font-size:13px;font-weight:600' }, svg); lab.textContent = r.c.name;
+      const n = el('text', { x: W, y: y - 8, 'text-anchor': 'end', class: 'tick' }, svg); n.textContent = fmt(r.t.calls) + ' calls';
+      const cp = el('clipPath', { id: 'clip' + ri }, svg); el('rect', { x: 0, y, width: W, height: bh, rx: 4 }, cp);
+      let x = 0; const segs = O.filter(o => r.t[o[0]] > 0);
+      segs.forEach((o, si) => {
+        const share = r.t[o[0]] / r.t.calls, w = share * W, gapPx = si < segs.length - 1 ? 2 : 0, ww = Math.max(0, w - gapPx);
+        const seg = el('rect', { x, y, width: ww, height: bh, fill: o[2], 'clip-path': `url(#clip${ri})`, class: 'seg-r', tabindex: 0, 'aria-label': `${r.c.name}, ${o[1]}: ${pct(share)}` }, svg);
+        if (ww > 44) { const t = el('text', { x: x + ww / 2, y: y + bh / 2 + 4, 'text-anchor': 'middle', style: `font-size:11.5px;font-weight:600;fill:${o[0] === 'vm' ? '#0b0b0b' : '#ffffff'};pointer-events:none` }, svg); t.textContent = Math.round(share * 100) + '%'; }
+        const tipOn = () => showTip(host, (x + ww / 2) * host.clientWidth / W, y * host.clientWidth / W, r.c.name, [[o[1], `${pct(share)} · ${fmt(r.t[o[0]])}`, o[2]]]);
+        seg.addEventListener('pointerenter', tipOn); seg.addEventListener('focus', tipOn);
+        seg.addEventListener('pointerleave', hideTip); seg.addEventListener('blur', hideTip);
+        x += w;
+      });
+    });
+    host.replaceChildren(svg);
+  };
+
+  /* heatmap of answer rate */
+  const LIGHT_RAMP = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
+  const DARK_RAMP = ['#0e3d7e', '#1757ac', '#2370cd', '#338ced', '#519ced', '#84b9f3', '#b6d5f8'];
+  const drawHeat = (from, to) => {
+    const host = $('heat'), dark = css('color-scheme') === 'dark', ramp = dark ? DARK_RAMP : LIGHT_RAMP;
+    $('hmGrad').style.background = `linear-gradient(90deg,${ramp.join(',')})`;
+    const ids = camp === 'all' ? CAMPS.map(c => c.id) : [camp];
+    const order = [1, 2, 3, 4, 5, 6, 0], names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const grid = order.map(wd => { let calls = 0, ans = 0; ids.forEach(id => { for (let i = from; i < to; i++) { const x = data[id][i]; if (x.d.getDay() === wd) { calls += x.calls; ans += x.ans; } } }); const base = calls ? ans / calls : 0; return HOURS.map((h, hi) => Math.min(.95, base * hourAns[hi] * (wd === 6 && h < 11 ? .8 : 1))); });
+    if (tv.heat) { table(host, ['Day', ...HOURS.map(h => h + ':00')], grid.map((r, i) => [names[order[i]], ...r.map(v => Math.round(v * 100) + '%')])); return; }
+    const vals = grid.flat(), lo = Math.min(...vals), hi = Math.max(...vals);
+    const cw = Math.max(26, Math.min(44, (host.clientWidth - 40) / HOURS.length)), ch = 28, L = 38, T = 4;
+    const W = L + cw * HOURS.length, H = T + ch * 7 + 22;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, style: `width:${W}px`, role: 'img', 'aria-label': 'Heatmap of answer rate by weekday and hour' });
+    grid.forEach((r, ri) => {
+      const t = el('text', { x: 0, y: T + ri * ch + ch / 2 + 4, class: 'tick' }, svg); t.textContent = names[order[ri]];
+      r.forEach((v, ci) => {
+        const step = hi > lo ? Math.min(ramp.length - 1, Math.floor((v - lo) / (hi - lo) * ramp.length)) : 3;
+        const c = el('rect', { x: L + ci * cw, y: T + ri * ch, width: cw, height: ch, rx: 6, fill: ramp[step], class: 'cell', tabindex: 0, 'aria-label': `${names[order[ri]]} ${HOURS[ci]}:00, ${Math.round(v * 100)}% answered` }, svg);
+        const on = () => showTip(host, (L + ci * cw + cw / 2) - host.scrollLeft, T + ri * ch, `${names[order[ri]]}, ${HOURS[ci]}:00–${HOURS[ci] + 1}:00`, [['answered', Math.round(v * 100) + '%', ramp[step]]]);
+        c.addEventListener('pointerenter', on); c.addEventListener('focus', on); c.addEventListener('pointerleave', hideTip); c.addEventListener('blur', hideTip);
+      });
+    });
+    HOURS.forEach((h, ci) => { if (cw < 32 && ci % 2) return; const t = el('text', { x: L + ci * cw + cw / 2, y: H - 4, 'text-anchor': 'middle', class: 'tick' }, svg); t.textContent = h; });
+    host.replaceChildren(svg);
+  };
+
+  /* status badges: icon + label, never colour alone */
+  const BADGE = {
+    booked: ['Booked', '--good', '<path d="M5 12.5l4.5 4.5L19 7.5"/>'],
+    cb: ['Callback', '--warn', '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'],
+    notint: ['Not interested', '--crit', '<path d="M6 6l12 12M18 6L6 18"/>'],
+    vm: ['No answer', '--serious', '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>']
+  };
+  const drawRecent = () => {
+    const list = recentAll.filter(r => camp === 'all' || r.c.id === camp).slice(0, 8);
+    const t = document.createElement('table');
+    t.innerHTML = '<thead><tr><th>Time</th><th>Campaign</th><th>Lead</th><th>Result</th><th class="n">Length</th></tr></thead>';
+    const tb = t.createTBody();
+    list.forEach(r => { const tr = tb.insertRow(); const b = BADGE[r.out];
+      [ago(r.min), r.c.name, '···' + r.tail].forEach(v => { tr.insertCell().textContent = v; });
+      const c = tr.insertCell(); c.innerHTML = `<span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(${b[1]})" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${b[2]}</svg>${b[0]}</span>`;
+      const d = tr.insertCell(); d.className = 'n'; d.textContent = r.dur ? `${Math.floor(r.dur / 60)}:${String(r.dur % 60).padStart(2, '0')}` : '–'; });
+    $('recent').replaceChildren(t);
+  };
+
+  /* KPI tiles */
+  const arrow = up => `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="${up ? 'M6 10V2M2.5 5.5L6 2l3.5 3.5' : 'M6 2v8M2.5 6.5L6 10l3.5-3.5'}"/></svg>`;
+  const drawKpis = (cur, prev) => {
+    const cost = t => t.ans * .09 + t.calls * .02 + t.ahtW / 60 * .07;
+    const k = [
+      ['Calls dialled', fmt(cur.calls), cur.calls / prev.calls - 1, true],
+      ['Answer rate', pct(cur.ans / cur.calls), cur.ans / cur.calls - prev.ans / prev.calls, true, 'pts'],
+      ['Appointments booked', fmt(cur.booked), cur.booked / prev.booked - 1, true],
+      ['Avg talk time', (() => { const s = cur.ahtW / cur.ans; return `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`; })(), (cur.ahtW / cur.ans) / (prev.ahtW / prev.ans) - 1, true],
+      ['Cost per booking', '$' + (cost(cur) / cur.booked).toFixed(2), (cost(cur) / cur.booked) / (cost(prev) / prev.booked) - 1, false]
+    ];
+    $('kpis').innerHTML = k.map(([label, val, delta, upGood, unit]) => {
+      const up = delta >= 0, good = up === upGood, txt = unit === 'pts' ? `${up ? '+' : '−'}${Math.abs(delta * 100).toFixed(1)} pts` : `${up ? '+' : '−'}${Math.abs(delta * 100).toFixed(1)}%`;
+      return `<div class="card kpi"><span>${label}</span><b>${val}</b><small><span class="d ${good ? 'up' : 'down'}">${arrow(up)}${txt}</span> vs previous ${range} days</small></div>`;
+    }).join('');
+  };
+
+  const render = () => {
+    const ids = camp === 'all' ? CAMPS.map(c => c.id) : [camp];
+    const from = DAYS - range, to = DAYS;
+    const days = sumDays(ids, from, to);
+    const cur = total(days), prev = total(sumDays(ids, from - range, from));
+    $('periodNote').textContent = `${dShort(days[0].d)} – ${dShort(days[days.length - 1].d)}`;
+    hideTip();
+    drawKpis(cur, prev); drawLine(days); drawBars(from, to); drawHeat(from, to); drawRecent();
+  };
+
+  $('range').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; range = +b.dataset.r; $('range').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+  $('camp').addEventListener('change', e => { camp = e.target.value; render(); });
+  document.querySelectorAll('[data-tv]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.tv; tv[k] = !tv[k]; b.setAttribute('aria-pressed', tv[k]); b.textContent = tv[k] ? 'Chart' : 'Table'; render(); }));
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 120); });
+  document.addEventListener('scroll', hideTip, { passive: true });
+  render();
+}
+</script>
+</body>
+</html>

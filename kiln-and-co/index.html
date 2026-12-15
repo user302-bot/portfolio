@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln & Co. Handmade ceramics</title>
+<meta name="description" content="Concept online store for a small ceramics studio: catalog, filters, cart and a demo checkout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --clay:#c8643b; --clay2:#e08a5f; --sage:#7f9c7a; --sand:#efe2cf;
+  --bg:light-dark(#fbf6ef,#17120f);
+  --card:light-dark(#fffdf9,#221b17);
+  --soft:light-dark(#f3e9dc,#2a221d);
+  --ink:light-dark(#2b211c,#f6ece2);
+  --mute:light-dark(#76665b,#b8a79a);
+  --line:light-dark(#e6d9c8,#3a2f28);
+  --hero:light-dark(#f2dcc4,#2b1d16);
+  --r:22px;
+}
+[data-theme=light]{color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.55 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* top bar */
+.note{background:var(--ink);color:var(--bg);text-align:center;font-size:13.5px;padding:8px 12px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:700;font-size:22px;text-decoration:none;white-space:nowrap;flex:none}
+.logo i{flex:none;width:30px;height:30px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,var(--clay2),var(--clay));display:block;box-shadow:inset -4px -5px 0 rgba(0,0,0,.12)}
+.nav nav{display:flex;gap:22px;margin-left:18px}
+.nav nav a{text-decoration:none;color:var(--mute);font-weight:500}
+.nav nav a:hover{color:var(--ink)}
+.sp{flex:1}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:999px;height:42px;min-width:42px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;position:relative}
+.ib svg{width:19px;height:19px;flex:none}
+.count{background:var(--clay);color:#fff;border-radius:999px;font-size:12px;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 6px}
+.count.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.35)}}
+
+/* hero */
+.hero{background:var(--hero);border-radius:0 0 40px 40px;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;padding:56px 22px 64px}
+.kick{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600;color:var(--clay)}
+.hero h1{font-size:clamp(40px,6vw,72px);margin:18px 0 16px}
+.hero h1 em{font-style:italic;color:var(--clay)}
+.hero p{color:var(--mute);font-size:18px;max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{border:0;border-radius:999px;padding:14px 24px;font-weight:600;background:var(--clay);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--clay)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.perks{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;font-size:14px;color:var(--mute)}
+.perks b{color:var(--ink);display:block;font-size:15px}
+.stage{position:relative;aspect-ratio:1/1;max-width:500px;justify-self:center;width:100%}
+.stage .disc{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--clay2) 45%,transparent),transparent 70%)}
+.stage .p{position:absolute;filter:drop-shadow(0 18px 22px rgba(60,30,10,.18))}
+.stage .p1{width:58%;left:6%;bottom:6%;animation:float 6s ease-in-out infinite}
+.stage .p2{width:46%;right:4%;top:6%;animation:float 7s ease-in-out -2s infinite}
+.stage .p3{width:36%;right:12%;bottom:4%;animation:float 5.5s ease-in-out -1s infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1.5deg)}}
+
+/* categories */
+section{padding:70px 0 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.head h2{font-size:clamp(30px,4vw,44px)}
+.head p{color:var(--mute)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat{border:0;background:var(--soft);border-radius:var(--r);padding:18px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .25s,background .25s}
+.cat:hover{transform:translateY(-4px);background:color-mix(in srgb,var(--clay) 14%,var(--soft))}
+.cat svg{width:100%;height:120px}
+.cat b{font-family:Fraunces,serif;font-size:20px}
+.cat span{color:var(--mute);font-size:14px}
+
+/* toolbar */
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar label{color:var(--mute);font-size:14px;margin-left:auto}
+.bar select{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px}
+.search{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;min-width:180px}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;animation:in .45s both}
+.pc:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(60,30,10,.45)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.pic{position:relative;aspect-ratio:1/1;display:grid;place-items:center;transition:background .3s}
+.pic svg{width:78%;height:78%;transition:transform .4s}
+.pc:hover .pic svg{transform:scale(1.05) rotate(-2deg)}
+.tag{position:absolute;left:12px;top:12px;background:var(--card);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.tag.new{color:var(--sage)} .tag.best{color:var(--clay)}
+.heart{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center}
+.heart svg{width:18px;height:18px}
+.heart[aria-pressed=true] path{fill:var(--clay);stroke:var(--clay)}
+.pbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prow{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pbody h3{font-size:19px}
+.price{font-weight:600}
+.pbody small{color:var(--mute)}
+.sw{display:flex;gap:8px}
+.sw button{width:24px;height:24px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.pact{display:flex;gap:8px;margin-top:auto}
+.pact .btn{flex:1;justify-content:center;padding:11px 14px}
+.pact .ghost{flex:0 0 auto;border-width:1px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
+.sbox{background:var(--soft);border-radius:var(--r);padding:34px}
+.sbox h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
+.sbox p{color:var(--mute)}
+.steps{display:grid;gap:14px;margin-top:22px}
+.steps div{display:flex;gap:14px;align-items:flex-start}
+.steps b{width:34px;height:34px;flex:none;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;font-size:14px}
+.sart{background:linear-gradient(160deg,var(--sage),color-mix(in srgb,var(--sage) 60%,#1e2a1d));border-radius:var(--r);display:grid;place-items:center;min-height:320px;overflow:hidden}
+.sart svg{width:80%}
+.news{margin:70px 0 0;background:var(--clay);color:#fff;border-radius:32px;padding:40px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.news h2{font-size:clamp(26px,3.4vw,36px)}
+.news form{display:flex;gap:10px;flex-wrap:wrap}
+.news input{border:0;border-radius:999px;padding:14px 18px;min-width:240px;background:#fff;color:#2b211c}
+.news .btn{background:#2b211c}
+.news output{flex-basis:100%;font-weight:600}
+footer{padding:50px 0 40px;color:var(--mute);font-size:14px}
+.fgrid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px}
+
+/* drawer + modal */
+.scrim{position:fixed;inset:0;background:rgba(20,12,8,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg);z-index:50;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 50px -20px rgba(0,0,0,.35)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:26px}
+.x{border:0;background:var(--soft);width:38px;height:38px;border-radius:50%;font-size:20px;line-height:1}
+.ship{padding:14px 22px;border-bottom:1px solid var(--line);font-size:14px}
+.meter{height:8px;background:var(--soft);border-radius:9px;margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--sage),var(--clay));border-radius:9px;transition:width .4s}
+.items{flex:1;overflow:auto;padding:10px 22px}
+.it{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.it .th{width:72px;height:72px;border-radius:14px;display:grid;place-items:center}
+.it .th svg{width:80%;height:80%}
+.it h3{font-size:16px}
+.it small{color:var(--mute)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:6px}
+.qty button{border:0;background:none;width:30px;height:30px;font-size:16px}
+.qty span{min-width:22px;text-align:center;font-weight:600}
+.rm{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;margin-top:4px}
+.it .r{text-align:right}
+.df{padding:18px 22px 22px;border-top:1px solid var(--line);display:grid;gap:10px}
+.promo{display:flex;gap:8px}
+.promo input{flex:1;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 14px}
+.promo button{border:1px solid var(--ink);background:none;border-radius:999px;padding:0 16px;font-weight:600}
+.hint{font-size:13px;color:var(--mute)}
+.line{display:flex;justify-content:space-between}
+.line.total{font-weight:700;font-size:18px}
+.line.dis{color:var(--sage)}
+.df .btn{justify-content:center}
+.dempty{text-align:center;padding:50px 10px;color:var(--mute)}
+.dempty svg{width:120px;margin-bottom:10px}
+
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:18px;pointer-events:none}
+.mbox{background:var(--bg);border-radius:28px;width:min(860px,100%);max-height:92vh;overflow:auto;opacity:0;transform:translateY(16px) scale(.98);transition:.3s;pointer-events:none;position:relative}
+.modal.on .mbox{opacity:1;transform:none;pointer-events:auto}
+.mbox>.x{position:absolute;right:14px;top:14px;z-index:2}
+.qv{display:grid;grid-template-columns:1fr 1fr}
+.qv .pic{border-radius:28px 0 0 28px;aspect-ratio:auto;min-height:380px}
+.qv .info{padding:34px;display:flex;flex-direction:column;gap:14px}
+.qv h2{font-size:32px}
+.qv p{color:var(--mute)}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}
+.specs dt{color:var(--mute)}
+.co{padding:34px;display:grid;gap:16px}
+.co h2{font-size:30px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg .full{grid-column:1/-1}
+.co label{font-size:13.5px;font-weight:600;display:block;margin-bottom:5px}
+.co input,.co select{width:100%;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px}
+.co input[aria-invalid=true]{border-color:#d6453d}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card);cursor:pointer}
+.opt:has(input:checked){border-color:var(--clay);box-shadow:0 0 0 1px var(--clay)}
+.opt input{width:auto;accent-color:var(--clay)}
+.opt span{flex:1}
+.pay{border:1px dashed var(--clay);border-radius:16px;padding:14px;font-size:14px;color:var(--mute);background:color-mix(in srgb,var(--clay) 6%,transparent)}
+.err{color:#d6453d;font-size:14px;min-height:1em}
+.sum{background:var(--soft);border-radius:18px;padding:16px;display:grid;gap:8px}
+.ok{text-align:center;padding:50px 34px;display:grid;gap:14px;justify-items:center}
+.ok .tick{width:76px;height:76px;border-radius:50%;background:var(--sage);display:grid;place-items:center;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.1)}}
+.ok p{color:var(--mute);max-width:30em}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;z-index:70;transition:transform .35s;font-weight:500}
+.toast.on{transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .nav nav{display:none}
+  .hgrid{grid-template-columns:1fr;padding-top:36px}
+  .stage{max-width:380px}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .story{grid-template-columns:1fr}
+  .qv{grid-template-columns:1fr}
+  .qv .pic{border-radius:28px 28px 0 0;min-height:260px}
+}
+@media (max-width:560px){
+  .bar label{margin-left:0}
+  .search{flex:1 1 100%}
+  .fg{grid-template-columns:1fr}
+  .news{padding:28px}
+  .news input{min-width:0;flex:1}
+  .ib .lbl{display:none}
+  .nav{gap:8px;height:60px}
+  .logo{font-size:19px;gap:8px}
+  .logo i{width:24px;height:24px}
+  .ib{height:38px;min-width:38px;padding:0 10px;gap:6px}
+  .count{min-width:18px;height:18px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="note">Free shipping on orders over $80 · Every piece is thrown by hand, so no two are exactly alike</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><i></i>Kiln &amp; Co.</a>
+    <nav aria-label="Main"><a href="#shop">Shop</a><a href="#cats">Collections</a><a href="#story">Our studio</a></nav>
+    <span class="sp"></span>
+    <button class="ib" id="theme" aria-label="Switch colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="ib" id="favBtn" aria-label="Show saved items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="count" id="favCount">0</span></button>
+    <button class="ib" id="cartBtn" aria-haspopup="dialog" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl">Cart</span><span class="count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hgrid">
+      <div>
+        <span class="kick">● New winter glazes are in</span>
+        <h1>Slow-made ceramics for <em>everyday</em> rituals</h1>
+        <p>Mugs, bowls and vases from a two-person studio. Small batches, food-safe glazes, packed with care and shipped plastic-free.</p>
+        <div class="cta"><a class="btn" href="#shop">Shop the collection →</a><a class="btn ghost" href="#story">How we make it</a></div>
+        <div class="perks"><div><b>Small batches</b>12–40 pieces per glaze</div><div><b>Dishwasher safe</b>Fired at 1240°C</div><div><b>30-day returns</b>No questions asked</div></div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="disc"></div>
+        <div class="p p2" id="h2"></div>
+        <div class="p p1" id="h1"></div>
+        <div class="p p3" id="h3"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="cats">
+    <div class="wrap">
+      <div class="head"><h2>Shop by collection</h2><p>Pick a shape, then a glaze.</p></div>
+      <div class="cats" id="catGrid"></div>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="wrap">
+      <div class="head"><h2>All pieces</h2><p id="resCount" aria-live="polite"></p></div>
+      <div class="bar">
+        <div id="filters" style="display:flex;gap:8px;flex-wrap:wrap" role="group" aria-label="Filter by collection"></div>
+        <input class="search" id="q" type="search" placeholder="Search pieces" aria-label="Search pieces">
+        <label for="sort">Sort by</label>
+        <select id="sort"><option value="feat">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="new">Newest</option></select>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="wrap story">
+      <div class="sbox">
+        <h2>From a lump of clay to your morning coffee</h2>
+        <p>Each piece passes through our hands about a dozen times before it leaves the studio.</p>
+        <div class="steps">
+          <div><b>1</b><p><strong>Thrown on the wheel.</strong> Local stoneware, shaped by hand and trimmed the next day.</p></div>
+          <div><b>2</b><p><strong>Fired twice.</strong> A bisque firing, then a glaze firing at 1240°C for strength.</p></div>
+          <div><b>3</b><p><strong>Glazed in small batches.</strong> Our own recipes, so colours shift a little from piece to piece.</p></div>
+        </div>
+      </div>
+      <div class="sart" aria-hidden="true" id="storyArt"></div>
+    </div>
+    <div class="wrap">
+      <div class="news">
+        <div><h2>First pick of every new glaze</h2><p>One short letter a month. No spam.</p></div>
+        <form id="newsForm" novalidate>
+          <label class="sr" for="nmail">Email</label>
+          <input id="nmail" type="email" placeholder="you@example.com" autocomplete="email">
+          <button class="btn" type="submit">Join the list</button>
+          <output id="newsOut" aria-live="polite"></output>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <span>© Kiln &amp; Co. · Concept project for a portfolio. The brand, products and prices are fictional, and no real orders or payments are taken.</span>
+    <span>Built with HTML, CSS and vanilla JS</span>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true">
+  <div class="dh"><h2 id="dtitle">Your cart</h2><button class="x" data-close aria-label="Close cart">×</button></div>
+  <div class="ship" id="ship"></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="dfoot"></div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Details"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const money = n => '$' + n.toFixed(2).replace(/\.00$/, '');
+
+  /* theme */
+  const root = document.documentElement;
+  $('theme').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+  });
+
+  /* ceramic art */
+  const shade = (hex, p) => { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255; const f = c => Math.max(0, Math.min(255, Math.round(p < 0 ? c * (1 + p) : c + (255 - c) * p))); return `rgb(${f(r)},${f(g)},${f(b)})`; };
+  let uid = 0;
+  const speck = (seed, box) => { let s = seed, out = ''; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < 26; i++) out += `<circle cx="${(box[0] + rnd() * box[2]).toFixed(1)}" cy="${(box[1] + rnd() * box[3]).toFixed(1)}" r="${(0.6 + rnd() * 1.3).toFixed(1)}" fill="#2b211c" opacity=".22"/>`; return out; };
+  const art = (shape, c, seed = 3) => {
+    const id = 'g' + (++uid), d = shade(c, -.28), l = shade(c, .22), cp = 'c' + uid;
+    const defs = `<defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${l}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs>`;
+    const sh = `<ellipse cx="100" cy="172" rx="62" ry="9" fill="#000" opacity=".12"/>`;
+    let body = '';
+    if (shape === 'mug') body = `<path d="M128 84q34 0 34 30t-34 30" fill="none" stroke="${d}" stroke-width="11" stroke-linecap="round"/><clipPath id="${cp}"><path d="M56 70h76v74q0 24-24 24H80q-24 0-24-24z"/></clipPath><path d="M56 70h76v74q0 24-24 24H80q-24 0-24-24z" fill="url(#${id})"/><g clip-path="url(#${cp})">${speck(seed, [56, 70, 76, 98])}<rect x="56" y="142" width="76" height="30" fill="#e8d6bf"/></g><ellipse cx="94" cy="70" rx="38" ry="8" fill="${d}"/><ellipse cx="94" cy="71" rx="33" ry="5.5" fill="#3a2418" opacity=".55"/><path d="M66 84q-3 30 2 52" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".28" fill="none"/>`;
+    if (shape === 'vase') body = `<clipPath id="${cp}"><path d="M86 34h28v22q40 26 40 70 0 44-54 44t-54-44q0-44 40-70z"/></clipPath><path d="M86 34h28v22q40 26 40 70 0 44-54 44t-54-44q0-44 40-70z" fill="url(#${id})"/><g clip-path="url(#${cp})">${speck(seed, [46, 34, 108, 136])}<path d="M40 128q60 22 120 0v50H40z" fill="${d}" opacity=".35"/></g><ellipse cx="100" cy="34" rx="16" ry="4.5" fill="${d}"/><path d="M68 98q-12 26 2 52" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".28" fill="none"/>`;
+    if (shape === 'bowl') body = `<clipPath id="${cp}"><path d="M34 96h132q0 68-66 68T34 96z"/></clipPath><path d="M34 96h132q0 68-66 68T34 96z" fill="url(#${id})"/><g clip-path="url(#${cp})">${speck(seed, [34, 96, 132, 66])}<path d="M30 140q70 20 140 0v40H30z" fill="#e8d6bf"/></g><ellipse cx="100" cy="96" rx="66" ry="15" fill="${d}"/><ellipse cx="100" cy="98" rx="60" ry="11" fill="${l}"/><ellipse cx="104" cy="101" rx="38" ry="6" fill="${c}" opacity=".7"/><path d="M48 112q8 26 30 36" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".3" fill="none"/>`;
+    if (shape === 'plate') body = `<ellipse cx="100" cy="128" rx="84" ry="34" fill="${d}"/><ellipse cx="100" cy="124" rx="84" ry="32" fill="url(#${id})"/><ellipse cx="100" cy="124" rx="58" ry="20" fill="${shade(c, -.1)}"/><ellipse cx="100" cy="122" rx="54" ry="17" fill="${l}"/>${speck(seed, [40, 106, 120, 34])}<path d="M36 116q14-16 50-22" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35" fill="none"/>`;
+    if (shape === 'planter') body = `<path d="M100 74q-28-34-10-60 22 20 10 60zM100 76q18-38 48-40-6 30-48 40zM100 78q-30-14-52-4 16 22 52 4z" fill="#6f8f69"/><path d="M100 76q-4-30 6-50" stroke="#4f6b4a" stroke-width="3" fill="none"/><clipPath id="${cp}"><path d="M50 78h100l-14 86H64z"/></clipPath><path d="M50 78h100l-14 86H64z" fill="url(#${id})"/><g clip-path="url(#${cp})">${speck(seed, [50, 78, 100, 86])}</g><rect x="46" y="72" width="108" height="14" rx="5" fill="${d}"/><path d="M64 94l8 60" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".28"/>`;
+    return `<svg viewBox="0 0 200 190" role="img" aria-hidden="true">${defs}${sh}${body}</svg>`;
+  };
+
+  /* data: fictional catalog */
+  const G = { clay: ['Terracotta', '#c8643b'], sage: ['Sage', '#8aa684'], sky: ['Lake blue', '#5c8fb3'], cream: ['Oat', '#d9c3a3'], plum: ['Fig', '#7d4a63'], ink: ['Charcoal', '#4a4540'], butter: ['Butter', '#e6c26a'] };
+  const P = [
+    { id: 'm1', n: 'Morning mug', cat: 'Mugs', shape: 'mug', p: 28, g: ['clay', 'sage', 'sky'], tag: 'best', ord: 2, d: 'Our best seller. A wide, steady mug with a thumb-friendly handle.', s: ['350 ml', '9 × 8 cm', 'Stoneware'] },
+    { id: 'm2', n: 'Espresso cup', cat: 'Mugs', shape: 'mug', p: 18, g: ['ink', 'cream'], ord: 6, d: 'Small and thick-walled, so your espresso stays hot a little longer.', s: ['90 ml', '6 × 6 cm', 'Stoneware'] },
+    { id: 'm3', n: 'Big cocoa mug', cat: 'Mugs', shape: 'mug', p: 34, g: ['plum', 'butter'], tag: 'new', ord: 1, d: 'A generous mug for slow weekend mornings and long winter evenings.', s: ['500 ml', '11 × 10 cm', 'Stoneware'] },
+    { id: 'b1', n: 'Noodle bowl', cat: 'Bowls', shape: 'bowl', p: 38, g: ['sky', 'clay', 'ink'], tag: 'best', ord: 3, d: 'Deep enough for ramen, wide enough for salad. The one we use every day.', s: ['900 ml', '18 × 8 cm', 'Stoneware'] },
+    { id: 'b2', n: 'Breakfast bowl', cat: 'Bowls', shape: 'bowl', p: 26, g: ['cream', 'sage'], ord: 7, d: 'Made for granola, porridge and yoghurt with fruit.', s: ['500 ml', '14 × 6 cm', 'Stoneware'] },
+    { id: 'b3', n: 'Serving bowl', cat: 'Bowls', shape: 'bowl', p: 64, g: ['butter', 'plum'], tag: 'new', ord: 2, d: 'A centrepiece for the table. Pasta for six fits with room to toss.', s: ['2.4 l', '28 × 10 cm', 'Stoneware'] },
+    { id: 'v1', n: 'Bud vase', cat: 'Vases', shape: 'vase', p: 32, g: ['sage', 'sky', 'cream'], ord: 5, d: 'For one stem or a few dried grasses on a windowsill.', s: ['Holds water', '9 × 14 cm', 'Stoneware'] },
+    { id: 'v2', n: 'Tall vase', cat: 'Vases', shape: 'vase', p: 72, g: ['clay', 'ink'], tag: 'best', ord: 4, d: 'Heavy and stable, for branches and big seasonal bunches.', s: ['Holds water', '16 × 30 cm', 'Stoneware'] },
+    { id: 'p1', n: 'Dinner plate', cat: 'Plates', shape: 'plate', p: 36, g: ['cream', 'sky', 'sage'], ord: 6, d: 'A raised rim that keeps sauces in place. Stacks neatly.', s: ['27 cm', 'Rim 2 cm', 'Stoneware'] },
+    { id: 'p2', n: 'Side plate', cat: 'Plates', shape: 'plate', p: 22, g: ['butter', 'clay'], tag: 'new', ord: 1, d: 'For toast, cake or a little pile of olives.', s: ['20 cm', 'Rim 1.5 cm', 'Stoneware'] },
+    { id: 'l1', n: 'Herb planter', cat: 'Planters', shape: 'planter', p: 30, g: ['clay', 'cream'], ord: 8, d: 'With a drainage hole and saucer, sized for a kitchen-window herb.', s: ['Ø 12 cm', 'Drainage hole', 'Terracotta'] },
+    { id: 'l2', n: 'Floor planter', cat: 'Planters', shape: 'planter', p: 84, g: ['ink', 'sage'], ord: 9, d: 'A big, calm pot for a fig or monstera that has outgrown its home.', s: ['Ø 30 cm', 'Drainage hole', 'Stoneware'] }
+  ];
+  const cats = [...new Set(P.map(p => p.cat))];
+  const byId = Object.fromEntries(P.map(p => [p.id, p]));
+  const tint = c => `color-mix(in srgb, ${c} 18%, var(--soft))`;
+
+  /* state, saved in this browser only */
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  let cart = load('kc-cart', []).filter(i => byId[i.id]);
+  let favs = new Set(load('kc-favs', []).filter(id => byId[id]));
+  let promo = load('kc-promo', '');
+  const pick = {}; P.forEach(p => pick[p.id] = 0);
+  let cat = 'All', sort = 'feat', q = '', favOnly = false;
+
+  /* hero + art blocks */
+  $('h1').innerHTML = art('bowl', G.sky[1], 7);
+  $('h2').innerHTML = art('vase', G.clay[1], 11);
+  $('h3').innerHTML = art('mug', G.butter[1], 5);
+  $('storyArt').innerHTML = art('vase', G.cream[1], 21);
+  const catShape = { Mugs: ['mug', 'clay'], Bowls: ['bowl', 'sky'], Vases: ['vase', 'sage'], Plates: ['plate', 'butter'], Planters: ['planter', 'cream'] };
+  $('catGrid').innerHTML = cats.slice(0, 4).map(c => `<button class="cat" data-cat="${c}">${art(catShape[c][0], G[catShape[c][1]][1], c.length)}<b>${c}</b><span>${P.filter(p => p.cat === c).length} pieces</span></button>`).join('');
+  $('catGrid').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; favOnly = false; draw(); $('shop').scrollIntoView(); });
+
+  /* catalog */
+  const fbox = $('filters');
+  const drawFilters = () => { fbox.innerHTML = ['All', ...cats].map(c => `<button class="chip" data-f="${c}" aria-pressed="${!favOnly && cat === c}">${c}</button>`).join('') + `<button class="chip" data-f="__fav" aria-pressed="${favOnly}">♥ Saved</button>`; };
+  fbox.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; if (b.dataset.f === '__fav') favOnly = !favOnly; else { cat = b.dataset.f; favOnly = false; } draw(); });
+  $('sort').addEventListener('change', e => { sort = e.target.value; draw(); });
+  $('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); draw(); });
+  $('favBtn').addEventListener('click', () => { favOnly = true; draw(); $('shop').scrollIntoView(); });
+
+  const card = p => { const g = G[p.g[pick[p.id]]]; return `<article class="pc" data-id="${p.id}">
+      <div class="pic" style="background:${tint(g[1])}">${p.tag ? `<span class="tag ${p.tag}">${p.tag === 'new' ? 'New glaze' : 'Bestseller'}</span>` : ''}
+        <button class="heart" data-fav aria-pressed="${favs.has(p.id)}" aria-label="Save ${p.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg></button>
+        ${art(p.shape, g[1], p.n.length + pick[p.id])}</div>
+      <div class="pbody"><div class="prow"><h3>${p.n}</h3><span class="price">${money(p.p)}</span></div>
+        <small>${p.cat.replace(/s$/, '')} · ${g[0]} glaze</small>
+        <div class="sw" role="group" aria-label="Glaze">${p.g.map((k, i) => `<button data-sw="${i}" aria-pressed="${i === pick[p.id]}" aria-label="${G[k][0]}" title="${G[k][0]}" style="background:${G[k][1]}"></button>`).join('')}</div>
+        <div class="pact"><button class="btn" data-add>Add to cart</button><button class="btn ghost" data-view aria-label="Quick view of ${p.n}">View</button></div>
+      </div></article>`; };
+
+  const draw = () => {
+    drawFilters();
+    let list = P.filter(p => (favOnly ? favs.has(p.id) : cat === 'All' || p.cat === cat) && (!q || (p.n + ' ' + p.cat + ' ' + p.g.map(k => G[k][0]).join(' ')).toLowerCase().includes(q)));
+    if (sort === 'low') list.sort((a, b) => a.p - b.p);
+    if (sort === 'high') list.sort((a, b) => b.p - a.p);
+    if (sort === 'new') list.sort((a, b) => (b.tag === 'new') - (a.tag === 'new') || a.ord - b.ord);
+    if (sort === 'feat') list.sort((a, b) => (b.tag === 'best') - (a.tag === 'best') || a.ord - b.ord);
+    $('grid').innerHTML = list.length ? list.map(card).join('') : `<p class="empty">${favOnly ? 'Nothing saved yet. Tap the heart on a piece you like.' : 'No pieces match. Try another word or collection.'}</p>`;
+    $('resCount').textContent = `${list.length} piece${list.length === 1 ? '' : 's'}`;
+  };
+
+  const redrawCard = id => { const el = document.querySelector(`.pc[data-id="${id}"]`); if (el) { const t = document.createElement('div'); t.innerHTML = card(byId[id]); t.firstElementChild.style.animation = 'none'; el.replaceWith(t.firstElementChild); } };
+  $('grid').addEventListener('click', e => {
+    const pc = e.target.closest('.pc'); if (!pc) return; const id = pc.dataset.id;
+    const sw = e.target.closest('[data-sw]');
+    if (sw) { pick[id] = +sw.dataset.sw; redrawCard(id); document.querySelector(`.pc[data-id="${id}"] [data-sw="${sw.dataset.sw}"]`).focus(); }
+    else if (e.target.closest('[data-fav]')) { toggleFav(id); if (favOnly) draw(); else { redrawCard(id); document.querySelector(`.pc[data-id="${id}"] [data-fav]`).focus(); } }
+    else if (e.target.closest('[data-add]')) add(id, pick[id]);
+    else if (e.target.closest('[data-view]')) quick(id);
+  });
+
+  const toggleFav = id => { favs.has(id) ? favs.delete(id) : favs.add(id); save('kc-favs', [...favs]); $('favCount').textContent = favs.size; toast(favs.has(id) ? `Saved ${byId[id].n}` : `Removed ${byId[id].n} from saved`); };
+
+  /* toast */
+  let tt; const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); };
+
+  /* cart */
+  const FREE = 80, CODE = 'KILN10';
+  const totals = () => { const sub = cart.reduce((s, i) => s + byId[i.id].p * i.qty, 0); const dis = promo === CODE ? Math.round(sub * 10) / 100 : 0; return { sub, dis, n: cart.reduce((s, i) => s + i.qty, 0) }; };
+  const add = (id, g, qty = 1) => {
+    const f = cart.find(i => i.id === id && i.g === g);
+    f ? f.qty = Math.min(9, f.qty + qty) : cart.push({ id, g, qty });
+    persist(); toast(`${byId[id].n} added to cart`);
+    const c = $('cartCount'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+  };
+  const persist = () => { save('kc-cart', cart); save('kc-promo', promo); drawCart(); };
+  const drawCart = () => {
+    const { sub, dis, n } = totals();
+    $('cartCount').textContent = n;
+    $('cartBtn').setAttribute('aria-label', `Open cart, ${n} item${n === 1 ? '' : 's'}`);
+    const left = FREE - (sub - dis);
+    $('ship').innerHTML = n ? (left > 0 ? `Add <b>${money(left)}</b> more for free shipping` : `<b>You've got free shipping.</b>`) + `<div class="meter"><i style="width:${Math.min(100, (sub - dis) / FREE * 100)}%"></i></div>` : '';
+    $('ship').hidden = !n;
+    $('items').innerHTML = n ? cart.map((i, k) => { const p = byId[i.id], g = G[p.g[i.g]]; return `<div class="it"><div class="th" style="background:${tint(g[1])}">${art(p.shape, g[1], p.n.length + i.g)}</div>
+      <div><h3>${p.n}</h3><small>${g[0]} glaze · ${money(p.p)}</small><br>
+      <span class="qty"><button data-q="-1" data-k="${k}" aria-label="One less ${p.n}">−</button><span>${i.qty}</span><button data-q="1" data-k="${k}" aria-label="One more ${p.n}" ${i.qty >= 9 ? 'disabled' : ''}>+</button></span><br>
+      <button class="rm" data-rm="${k}">Remove</button></div><div class="r"><b>${money(p.p * i.qty)}</b></div></div>`; }).join('')
+      : `<div class="dempty">${art('bowl', G.cream[1], 2)}<p>Your cart is empty.<br>The noodle bowl is a good place to start.</p></div>`;
+    $('dfoot').innerHTML = n ? `<form class="promo" id="promoForm"><label class="sr" for="pc">Promo code</label><input id="pc" placeholder="Promo code" value="${promo}" autocomplete="off"><button>Apply</button></form>
+      <div class="hint" id="promoMsg">${promo === CODE ? 'KILN10 applied: 10% off.' : 'Demo code: KILN10 for 10% off.'}</div>
+      <div class="line"><span>Subtotal</span><span>${money(sub)}</span></div>
+      ${dis ? `<div class="line dis"><span>Discount</span><span>−${money(dis)}</span></div>` : ''}
+      <div class="line"><span>Shipping</span><span>Chosen at checkout</span></div>
+      <div class="line total"><span>Total</span><span>${money(sub - dis)}</span></div>
+      <button class="btn" id="goCheckout">Checkout →</button>` : `<a class="btn" href="#shop" data-close>Browse pieces</a>`;
+    const pf = $('promoForm');
+    if (pf) pf.addEventListener('submit', e => { e.preventDefault(); const v = $('pc').value.trim().toUpperCase(); if (v === CODE) { promo = CODE; persist(); toast('10% off applied'); } else { promo = ''; persist(); $('promoMsg').textContent = v ? `“${v}” isn't a valid code. Try KILN10.` : 'Enter a code first.'; } });
+    const go = $('goCheckout'); if (go) go.addEventListener('click', checkout);
+  };
+  $('items').addEventListener('click', e => {
+    const q = e.target.closest('[data-q]'), r = e.target.closest('[data-rm]');
+    if (q) { const i = cart[q.dataset.k]; i.qty += +q.dataset.q; if (i.qty < 1) cart.splice(q.dataset.k, 1); persist(); const nb = document.querySelector(`[data-k="${q.dataset.k}"][data-q="${q.dataset.q}"]`); if (nb && !nb.disabled) nb.focus(); }
+    if (r) { const p = byId[cart[r.dataset.rm].id]; cart.splice(r.dataset.rm, 1); persist(); toast(`${p.n} removed`); }
+  });
+
+  /* overlays */
+  let lastFocus = null;
+  const scrim = $('scrim'), drawer = $('drawer'), modal = $('modal'), mbox = $('mbox');
+  const openDrawer = () => { lastFocus = document.activeElement; drawer.classList.add('on'); drawer.setAttribute('aria-hidden', 'false'); scrim.classList.add('on'); document.body.style.overflow = 'hidden'; setTimeout(() => drawer.querySelector('.x').focus(), 50); };
+  const openModal = html => { lastFocus = drawer.classList.contains('on') ? $('cartBtn') : document.activeElement; closeDrawer(false); mbox.innerHTML = `<button class="x" data-close aria-label="Close">×</button>` + html; modal.classList.add('on'); scrim.classList.add('on'); document.body.style.overflow = 'hidden'; setTimeout(() => (mbox.querySelector('[data-first]') || mbox.querySelector('.x')).focus(), 60); };
+  const closeDrawer = (restore = true) => { drawer.classList.remove('on'); drawer.setAttribute('aria-hidden', 'true'); if (restore) closeAll(); };
+  const closeAll = () => { drawer.classList.remove('on'); drawer.setAttribute('aria-hidden', 'true'); modal.classList.remove('on'); scrim.classList.remove('on'); document.body.style.overflow = ''; if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); };
+  $('cartBtn').addEventListener('click', openDrawer);
+  scrim.addEventListener('click', closeAll);
+  document.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeAll(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && scrim.classList.contains('on')) closeAll();
+    if (e.key === 'Tab' && scrim.classList.contains('on')) {
+      const box = drawer.classList.contains('on') ? drawer : mbox;
+      const f = [...box.querySelectorAll('button,a,input,select,textarea')].filter(x => !x.disabled && x.offsetParent !== null);
+      if (!f.length) return; const a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+
+  /* quick view */
+  let qvHandler = null;
+  const quick = id => {
+    const p = byId[id]; let gi = pick[id], qty = 1;
+    const render = () => { const g = G[p.g[gi]]; return `<div class="qv"><div class="pic" style="background:${tint(g[1])}">${art(p.shape, g[1], p.n.length + gi)}</div>
+      <div class="info"><small style="color:var(--mute)">${p.cat}</small><h2>${p.n}</h2><b style="font-size:20px">${money(p.p)}</b><p>${p.d}</p>
+      <div><b style="font-size:14px">Glaze: ${g[0]}</b><div class="sw" style="margin-top:8px" role="group" aria-label="Glaze">${p.g.map((k, i) => `<button data-qsw="${i}" aria-pressed="${i === gi}" aria-label="${G[k][0]}" style="background:${G[k][1]}"></button>`).join('')}</div></div>
+      <dl class="specs"><dt>Size</dt><dd>${p.s[1]}</dd><dt>Holds</dt><dd>${p.s[0]}</dd><dt>Material</dt><dd>${p.s[2]}</dd><dt>Care</dt><dd>Dishwasher and microwave safe</dd></dl>
+      <div style="display:flex;gap:10px;align-items:center"><span class="qty"><button data-qq="-1" aria-label="One less">−</button><span>${qty}</span><button data-qq="1" aria-label="One more">+</button></span>
+      <button class="btn" data-qadd data-first style="flex:1;justify-content:center">Add to cart · ${money(p.p * qty)}</button></div></div></div>`; };
+    openModal(render());
+    const box = mbox;
+    const handler = e => {
+      const s = e.target.closest('[data-qsw]'), qq = e.target.closest('[data-qq]');
+      if (s) { gi = +s.dataset.qsw; pick[id] = gi; box.innerHTML = `<button class="x" data-close aria-label="Close">×</button>` + render(); box.querySelector(`[data-qsw="${gi}"]`).focus(); redrawCard(id); }
+      else if (qq) { qty = Math.max(1, Math.min(9, qty + +qq.dataset.qq)); box.innerHTML = `<button class="x" data-close aria-label="Close">×</button>` + render(); box.querySelector(`[data-qq="${qq.dataset.qq}"]`).focus(); }
+      else if (e.target.closest('[data-qadd]')) { add(id, gi, qty); closeAll(); }
+    };
+    if (qvHandler) box.removeEventListener('click', qvHandler);
+    qvHandler = handler; box.addEventListener('click', handler);
+  };
+
+  /* demo checkout: no card details are collected */
+  const checkout = () => {
+    if (qvHandler) { mbox.removeEventListener('click', qvHandler); qvHandler = null; }
+    const { sub, dis } = totals();
+    const ship = { std: sub - dis >= FREE ? 0 : 6, exp: 14 };
+    openModal(`<form class="co" id="coForm" novalidate>
+      <h2>Checkout</h2>
+      <div class="fg">
+        <div><label for="cn">Full name</label><input id="cn" autocomplete="name" data-first required></div>
+        <div><label for="ce">Email</label><input id="ce" type="email" autocomplete="email" required></div>
+        <div class="full"><label for="ca">Street address</label><input id="ca" autocomplete="street-address" required></div>
+        <div><label for="cc">City</label><input id="cc" autocomplete="address-level2" required></div>
+        <div><label for="cz">Postcode</label><input id="cz" autocomplete="postal-code" required></div>
+        <div class="full"><label for="ck">Country</label><select id="ck" autocomplete="country-name"><option>United States</option><option>United Kingdom</option><option>Germany</option><option>Poland</option><option>Ukraine</option><option>Canada</option></select></div>
+      </div>
+      <fieldset style="border:0;padding:0"><legend style="font-weight:600;margin-bottom:8px">Delivery</legend><div class="opts">
+        <label class="opt"><input type="radio" name="sh" value="std" checked><span><b>Standard</b><br><small style="color:var(--mute)">4–6 working days, plastic-free packing</small></span><b>${ship.std ? money(ship.std) : 'Free'}</b></label>
+        <label class="opt"><input type="radio" name="sh" value="exp"><span><b>Express</b><br><small style="color:var(--mute)">1–2 working days</small></span><b>${money(ship.exp)}</b></label>
+      </div></fieldset>
+      <div class="pay"><b>Payment</b><br>In a real build this button opens Stripe Checkout in test mode. This demo takes no payment and asks for no card details.</div>
+      <div class="sum" id="sum"></div>
+      <p class="err" id="coErr" role="alert"></p>
+      <button class="btn" style="justify-content:center">Place demo order</button>
+    </form>`);
+    const form = $('coForm');
+    const sum = () => { const s = form.querySelector('[name=sh]:checked').value; const sc = ship[s]; $('sum').innerHTML = `<div class="line"><span>Items</span><span>${money(sub)}</span></div>${dis ? `<div class="line dis"><span>Discount</span><span>−${money(dis)}</span></div>` : ''}<div class="line"><span>Delivery</span><span>${sc ? money(sc) : 'Free'}</span></div><div class="line total"><span>Total</span><span>${money(sub - dis + sc)}</span></div>`; return sub - dis + sc; };
+    sum(); form.addEventListener('change', sum);
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const req = ['cn', 'ce', 'ca', 'cc', 'cz']; let bad = null;
+      req.forEach(id => { const el = $(id), v = el.value.trim(); const ok = id === 'ce' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) : v.length > 1; el.setAttribute('aria-invalid', !ok); if (!ok && !bad) bad = el; });
+      if (bad) { $('coErr').textContent = bad.id === 'ce' && bad.value ? 'Please check the email address.' : 'Please fill in the highlighted fields.'; bad.focus(); return; }
+      const total = sum(), name = $('cn').value.trim().split(' ')[0], mail = $('ce').value.trim();
+      const no = 'KC-' + Math.floor(1000 + Math.random() * 9000);
+      cart = []; promo = ''; persist();
+      mbox.innerHTML = `<button class="x" data-close aria-label="Close">×</button><div class="ok" role="status"><div class="tick"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Thank you, ${name.replace(/[<>&"]/g, '')}!</h2><p>Demo order <b>${no}</b> for ${money(total)} is “placed”. In a real store a confirmation would go to ${mail.replace(/[<>&"]/g, '')}. Nothing was charged and nothing will ship: this is a portfolio concept.</p>
+        <button class="btn" data-close>Keep browsing</button></div>`;
+      mbox.querySelector('.ok .btn').focus();
+    });
+  };
+
+  /* newsletter demo */
+  $('newsForm').addEventListener('submit', e => { e.preventDefault(); const v = $('nmail').value.trim(); $('newsOut').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'You are on the list (demo, nothing is sent).' : 'Please enter a valid email.'; });
+
+  $('favCount').textContent = favs.size;
+  draw(); drawCart();
+}
+</script>
+</body>
+</html>

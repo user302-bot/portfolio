@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quillo AI landing</title>
+<meta name="description" content="Quillo turns every meeting into clear notes, decisions and tasks. Concept landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf6,#120c24);
+--ink:light-dark(#1d1238,#f4eeff);
+--soft:light-dark(#5c5275,#b6abd0);
+--line:light-dark(#ece2f5,#2e2450);
+--card:light-dark(#f6efff,#1c1436);
+--blue:#6a3cff;--pink:#ff3d7f;--coral:#ff7a45;--peach:#ffd6bf;
+--hero:light-dark(#ffd6bf,#241845);
+--hink:light-dark(#1d1238,#fff1e8);
+--win:light-dark(#ffffff,#170f2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:800}
+h2{font-size:clamp(30px,3.8vw,44px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.lime{background:var(--pink);color:#fff}
+.ghost{background:transparent;color:var(--hink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 40%,transparent)}
+.dark{background:var(--ink);color:var(--bg)}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--hero);color:var(--hink)}
+nav{display:flex;align-items:center;gap:24px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px "Plus Jakarta Sans",sans-serif;text-decoration:none;color:inherit}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--pink);display:grid;place-items:center}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{text-decoration:none;font-weight:500;opacity:.88}
+.links a:hover{opacity:1}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:820px){.links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--hero);color:var(--hink);padding-top:clamp(36px,6vw,80px);padding-bottom:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(60% 60% at 50% 0,rgba(255,61,127,.28),transparent 70%);pointer-events:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:end}
+.hcopy{padding-bottom:clamp(40px,6vw,96px)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:color-mix(in srgb,var(--hink) 9%,transparent);font-size:14px;margin-bottom:22px}
+.pill b{background:var(--blue);color:#fff;border-radius:999px;padding:2px 9px;font-size:13px}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);opacity:.9;margin:20px 0 30px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;font-size:14px;opacity:.85}
+.trust span::before{content:"✓";color:var(--pink);margin-right:6px;font-weight:700}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.hcopy{padding-bottom:0}}
+
+/* app mock */
+.app{background:var(--win);color:var(--ink);border-radius:18px 18px 0 0;box-shadow:0 -10px 60px rgba(60,20,90,.28);overflow:hidden;border:1px solid var(--line);border-bottom:0}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.bar i:nth-child(1){background:#ff6058}.bar i:nth-child(2){background:#ffbd2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:10px}
+.rec{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--coral);font-weight:600}
+.rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:380px}
+.tx{padding:18px;border-right:1px solid var(--line);font-size:14px;display:flex;flex-direction:column;gap:12px;background:var(--card)}
+.tx h4,.sum h4{margin:0 0 2px;font:600 12px Inter,sans-serif;color:var(--soft)}
+.msg{display:flex;gap:10px}
+.av{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 12px Inter,sans-serif;color:#fff}
+.msg b{display:block;font-size:13px}
+.msg p{color:var(--soft);line-height:1.45}
+.sum{padding:18px;display:flex;flex-direction:column;gap:14px}
+.ai{display:flex;align-items:center;gap:8px;font:700 15px "Plus Jakarta Sans",sans-serif}
+.ai i{width:22px;height:22px;border-radius:7px;background:var(--blue);display:grid;place-items:center}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.box p{line-height:1.5}
+.typed::after{content:"";display:inline-block;width:2px;height:1em;background:var(--blue);vertical-align:-2px;margin-left:2px;animation:pulse 1s infinite}
+.task{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
+.task:first-of-type{border-top:0}
+.chk{flex:none;width:18px;height:18px;border-radius:6px;border:1.5px solid var(--soft)}
+.task.done .chk{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 3px var(--win)}
+.who{margin-left:auto;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--card);color:var(--soft);white-space:nowrap}
+.task.new{animation:in .5s ease both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(max-width:560px){.panes{grid-template-columns:minmax(0,1fr)}.tx{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* features */
+.head{max-width:640px;margin-bottom:clamp(32px,4vw,56px)}
+.head p{color:var(--soft);font-size:18px;margin-top:14px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.feat{background:var(--card);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.feat p{color:var(--soft)}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:6px}
+.feat.big{grid-column:span 2;background:var(--blue);color:#fff;flex-direction:row;align-items:center;gap:28px}
+.feat.big p{color:rgba(255,255,255,.85)}
+.feat.big .txt{flex:1 1 260px;display:flex;flex-direction:column;gap:10px}
+.feat.big .side{flex:1 1 260px;display:flex;flex-direction:column;gap:14px}
+.feat.big .lang{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.feat.big .lang button{border:0;cursor:pointer;background:rgba(255,255,255,.14);color:#fff;min-height:40px;padding:0 14px;border-radius:999px;font:500 14px Inter,sans-serif;transition:background .15s}
+.feat.big .lang button:hover{background:rgba(255,255,255,.24)}
+.feat.big .lang button[aria-pressed=true]{background:var(--pink);font-weight:600}
+.feat.big .out{background:rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5;min-height:72px}
+.feat.big .out small{display:block;font-size:13px;opacity:.75;margin-bottom:4px}
+@media(max-width:620px){.feat.big{grid-column:auto;flex-direction:column;align-items:stretch}.feat.big .txt,.feat.big .side{flex:none}}
+
+/* steps */
+.how{background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;counter-reset:s}
+.step{background:var(--bg);border-radius:20px;padding:26px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--hero);color:var(--hink);font:800 18px "Plus Jakarta Sans",sans-serif;margin-bottom:18px}
+.step p{color:var(--soft);margin-top:8px}
+
+/* pricing */
+.toggle{display:inline-flex;background:var(--card);border-radius:999px;padding:5px;margin-top:22px}
+.toggle button{border:0;background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;padding:0 18px;min-height:40px;border-radius:999px;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.toggle small{color:var(--coral);font-weight:700;margin-left:4px}
+.toggle button[aria-pressed=true] small{color:var(--peach)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px;align-items:stretch}
+.plan{border:1.5px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.plan.hot{background:var(--blue);color:#fff;border-color:var(--blue);position:relative}
+.plan.hot .tag{position:absolute;top:20px;right:20px;background:var(--pink);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.price{font:800 46px/1 "Plus Jakarta Sans",sans-serif}
+.price small{font:500 15px Inter,sans-serif;opacity:.7;margin-left:4px}
+.plan p{opacity:.8}
+.plan ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:10px;font-size:15px}
+.plan li::before{content:"✓";font-weight:800;margin-right:10px;color:var(--blue)}
+.plan.hot li::before{color:var(--peach)}
+.plan .btn{margin-top:auto}
+.plan:not(.hot) .btn{background:var(--card);color:var(--ink)}
+
+/* faq */
+.fgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:820px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font:700 18px "Plus Jakarta Sans",sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;font-weight:500;color:var(--blue);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--soft);padding:0 0 20px;max-width:60ch}
+
+/* final cta */
+.final{background:var(--blue);color:#fff}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:820px){.final .wrap{grid-template-columns:minmax(0,1fr)}}
+.final p{font-size:18px;margin-top:14px;opacity:.8}
+form{display:flex;flex-wrap:wrap;gap:10px}
+form input{flex:1 1 220px;min-height:52px;border-radius:999px;border:1.5px solid transparent;background:#fff;color:#1d1238;padding:0 20px;font:16px Inter,sans-serif}
+form .btn{min-height:52px;background:var(--pink);color:#fff}
+.note{width:100%;font-size:14px;min-height:1.4em}
+
+footer{background:var(--hero);color:var(--hink);padding-block:40px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+footer .logo{font-size:18px}
+footer p{opacity:.75}
+footer .concept{margin-left:auto;opacity:.75}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="#top"><i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 12.5 11.5 4M9 3.5l3.5 3.5M3 12.5l-.5 1.5 1.5-.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Quillo</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn lime" href="#start">Try it free</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hgrid">
+      <div class="hcopy">
+        <div class="pill"><b>New</b> Live notes in 30+ languages</div>
+        <h1>Every meeting, turned into notes and next steps.</h1>
+        <p class="lead">Quillo listens to your calls, writes the summary while you talk, and hands everyone their tasks before the meeting ends.</p>
+        <div class="cta">
+          <a class="btn lime" href="#start">Start free</a>
+          <a class="btn ghost" href="#how">See how it works</a>
+        </div>
+        <div class="trust"><span>Works with Zoom, Meet and Teams</span><span>No credit card</span></div>
+      </div>
+
+      <div class="app" role="img" aria-label="Quillo app turning a meeting transcript into a summary and a task list">
+        <div class="bar"><i></i><i></i><i></i><span>Weekly product sync</span><span class="rec">Recording 24:10</span></div>
+        <div class="panes">
+          <div class="tx">
+            <h4>Live transcript</h4>
+            <div class="msg"><div class="av" style="background:#6a3cff">AM</div><div><b>Ana</b><p>The onboarding drop-off is still at step three, we lose almost a third there.</p></div></div>
+            <div class="msg"><div class="av" style="background:#ff3d7f">JK</div><div><b>Jonas</b><p>I can ship the shorter form by Friday if design signs off today.</p></div></div>
+            <div class="msg"><div class="av" style="background:#ff7a45">LT</div><div><b>Lina</b><p>Approved. Let's also email the beta users about it next week.</p></div></div>
+          </div>
+          <div class="sum">
+            <div class="ai"><i><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6l-4.6 1.4L6 12 4.6 7.4 0 6l4.6-1.4z" fill="#fff"/></svg></i>Quillo summary</div>
+            <div class="box"><h4>Key decision</h4><p id="typed" class="typed"></p></div>
+            <div class="box"><h4>Action items</h4><div id="tasks"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="band">
+    <div class="wrap">
+      <div class="head">
+        <h2>Stop taking notes. Start having the conversation.</h2>
+        <p>Quillo does the writing, so your team can do the thinking.</p>
+      </div>
+      <div class="feats">
+        <div class="feat">
+          <div class="ic" style="background:#efe7ff"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13" stroke="#6a3cff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+          <h3>Summaries as you speak</h3>
+          <p>A clean recap with decisions and open questions appears while the call is still running.</p>
+        </div>
+        <div class="feat">
+          <div class="ic" style="background:#ffe4ee"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#ff3d7f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Tasks with owners</h3>
+          <p>Every "I'll do it" becomes a task with a name and a date, synced to your tracker.</p>
+        </div>
+        <div class="feat">
+          <div class="ic" style="background:#ffeadc"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="#ff7a45" stroke-width="2.4" fill="none"/><path d="M16 16l4.5 4.5" stroke="#ff7a45" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+          <h3>Search every meeting</h3>
+          <p>Ask "what did we decide about pricing?" and jump straight to the moment it was said.</p>
+        </div>
+        <div class="feat big">
+          <div class="txt">
+            <h3>Speaks your team's languages</h3>
+            <p>Mixed-language calls are transcribed and summarized in the language each person prefers. Pick one to see the same decision.</p>
+          </div>
+          <div class="side">
+            <div class="lang" id="langs" role="group" aria-label="Summary language"></div>
+            <div class="out" aria-live="polite"><small>Key decision</small><span id="langOut"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="band how">
+    <div class="wrap">
+      <div class="head">
+        <h2>Set up in two minutes.</h2>
+        <p>No bots to invite by hand and no new habits to learn.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Connect your calendar</h3><p>Quillo sees your upcoming calls and joins the ones you choose.</p></div>
+        <div class="step"><h3>Talk as usual</h3><p>The transcript and summary build up live in a side panel.</p></div>
+        <div class="step"><h3>Share in one click</h3><p>Notes and tasks go to Slack, Notion or email when the call ends.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="band">
+    <div class="wrap">
+      <div class="head">
+        <h2>Simple pricing that grows with you.</h2>
+        <div class="toggle" role="group" aria-label="Billing period">
+          <button type="button" id="bill-m" aria-pressed="true">Monthly</button>
+          <button type="button" id="bill-y" aria-pressed="false">Yearly <small>−20%</small></button>
+        </div>
+      </div>
+      <div class="plans" id="plans"></div>
+    </div>
+  </section>
+
+  <section id="faq" class="band how">
+    <div class="wrap fgrid">
+      <div class="head"><h2>Questions, answered.</h2><p>Anything else? Our team replies within a day.</p></div>
+      <div id="faqs"></div>
+    </div>
+  </section>
+
+  <section id="start" class="band final">
+    <div class="wrap">
+      <div>
+        <h2>Your next meeting can write itself.</h2>
+        <p>Free for 10 meetings a month. No card needed.</p>
+      </div>
+      <form id="signup" novalidate>
+        <label for="email" style="position:absolute;left:-9999px">Work email</label>
+        <input id="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+        <button class="btn" type="submit">Get started</button>
+        <div class="note" id="note" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">Quillo</a>
+    <p>© 2026 Quillo</p>
+    <p class="concept">Concept project: Quillo is a fictional product, and all content is sample content.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* hero: typed decision + tasks */
+  const decision = 'Ship the shorter onboarding form by Friday, then email beta users next week.';
+  const tasks = [
+    {t:'Design sign-off on new form', w:'Lina', d:true},
+    {t:'Ship shorter onboarding form', w:'Jonas · Fri'},
+    {t:'Email beta users about the change', w:'Ana · next week'}
+  ];
+  const typed = document.getElementById('typed');
+  const list = document.getElementById('tasks');
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const row = (k, i) => `<div class="task ${k.d ? 'done' : ''} new" style="animation-delay:${i * .25}s"><span class="chk"></span><span>${esc(k.t)}</span><span class="who">${esc(k.w)}</span></div>`;
+  const showTasks = () => { list.innerHTML = tasks.map(row).join(''); };
+  if (reduce) { typed.textContent = decision; typed.classList.remove('typed'); showTasks(); }
+  else {
+    let n = 0;
+    const tick = () => {
+      typed.textContent = decision.slice(0, n++);
+      if (n <= decision.length) setTimeout(tick, 28);
+      else { showTasks(); setTimeout(() => { n = 0; list.innerHTML = ''; tick(); }, 6000); }
+    };
+    setTimeout(tick, 600);
+  }
+
+  /* languages */
+  const langs = [
+    ['English', 'en', 'Ship the shorter onboarding form by Friday, then email beta users next week.'],
+    ['Español', 'es', 'Lanzar el formulario de registro más corto el viernes y escribir a los usuarios beta la próxima semana.'],
+    ['Deutsch', 'de', 'Das kürzere Onboarding-Formular bis Freitag ausliefern und nächste Woche die Beta-Nutzer anschreiben.'],
+    ['Українська', 'uk', 'Запустити коротшу форму онбордингу до пʼятниці, а наступного тижня написати бета-користувачам.'],
+    ['Français', 'fr', "Livrer le formulaire d'inscription raccourci d'ici vendredi, puis écrire aux bêta-testeurs la semaine prochaine."],
+    ['Polski', 'pl', 'Wdrożyć krótszy formularz onboardingu do piątku, a w przyszłym tygodniu napisać do beta-testerów.'],
+    ['日本語', 'ja', '金曜日までに短い登録フォームを公開し、来週ベータユーザーにメールする。'],
+    ['Português', 'pt', 'Lançar o formulário de cadastro mais curto até sexta e enviar e-mail aos usuários beta na próxima semana.']
+  ];
+  const lbox = document.getElementById('langs'), lout = document.getElementById('langOut');
+  lbox.innerHTML = langs.map((l, i) => `<button type="button" id="lang-${l[1]}" lang="${l[1]}" aria-pressed="${i ? 'false' : 'true'}">${l[0]}</button>`).join('');
+  const pickLang = i => {
+    lbox.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    lout.textContent = langs[i][2];
+    lout.lang = langs[i][1];
+  };
+  lbox.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) pickLang([...lbox.children].indexOf(b));
+  });
+  pickLang(0);
+
+  /* pricing */
+  const plans = [
+    {n:'Starter', m:0, y:0, p:'For trying Quillo on your own calls.', f:['10 meetings a month','Live summaries','7-day history'], c:'Start free'},
+    {n:'Team', m:15, y:12, p:'For teams that meet every day.', f:['Unlimited meetings','Tasks synced to your tracker','Search across all meetings','30+ languages'], c:'Start 14-day trial', hot:true},
+    {n:'Business', m:25, y:20, p:'For companies with security needs.', f:['Everything in Team','SSO and admin controls','Custom data retention','Priority support'], c:'Talk to sales'}
+  ];
+  const box = document.getElementById('plans');
+  const bm = document.getElementById('bill-m'), by = document.getElementById('bill-y');
+  const draw = yearly => {
+    box.innerHTML = plans.map(p => `<div class="plan ${p.hot ? 'hot' : ''}">${p.hot ? '<span class="tag">Most popular</span>' : ''}<h3>${p.n}</h3><div class="price">$${yearly ? p.y : p.m}<small>${p.m ? 'per user / month' : 'forever'}</small></div><p>${p.p}</p><ul>${p.f.map(x => `<li>${x}</li>`).join('')}</ul><a class="btn ${p.hot ? 'lime' : ''}" href="#start">${p.c}</a></div>`).join('');
+    bm.setAttribute('aria-pressed', String(!yearly));
+    by.setAttribute('aria-pressed', String(yearly));
+  };
+  bm.addEventListener('click', () => draw(false));
+  by.addEventListener('click', () => draw(true));
+  draw(false);
+
+  /* faq */
+  const faqs = [
+    ['Does Quillo join the call as a bot?', 'You choose. It can join as a quiet participant, or record from the desktop app without anyone joining.'],
+    ['Which apps does it work with?', 'Zoom, Google Meet and Microsoft Teams, plus Slack, Notion and email for sharing notes.'],
+    ['Who can see my meeting notes?', 'Only the people you share them with. Admins on the Business plan set team-wide rules.'],
+    ['Can I cancel any time?', 'Yes. Paid plans are billed monthly or yearly and you can switch back to Starter whenever you like.']
+  ];
+  document.getElementById('faqs').innerHTML = faqs.map((q, i) => `<details ${i ? '' : 'open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+  /* signup demo */
+  const form = document.getElementById('signup'), note = document.getElementById('note'), email = document.getElementById('email');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    note.textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)
+      ? 'Thanks! This is a demo page, so nothing was sent.'
+      : 'Please enter a valid email address.';
+  });
+}
+</script>
+</body>
+</html>
