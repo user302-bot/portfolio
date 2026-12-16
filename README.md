@@ -12,10 +12,10 @@ Portfolio site with five live demo projects and two full-stack apps. The site it
 
 ## Full-stack apps
 
-| Project | Stack |
-| --- | --- |
-| [Kiln & Co. Shop](https://github.com/user302-bot/kiln-shop) | Next.js, TypeScript, Drizzle with SQLite/Turso, Stripe test payments, admin panel |
-| [Callwise App](https://github.com/user302-bot/callwise) | React, Vite, Hono API on Node, Drizzle with SQLite/Turso, sign-in with roles |
+| Project | Live demo | Stack |
+| --- | --- | --- |
+| [Kiln & Co. Shop](https://github.com/user302-bot/kiln-shop) | [kiln-shop-gules.vercel.app](https://kiln-shop-gules.vercel.app) | Next.js, TypeScript, Drizzle with SQLite/Turso, Stripe test payments, admin panel |
+| [Callwise App](https://github.com/user302-bot/callwise) | [callwise-seven.vercel.app](https://callwise-seven.vercel.app) | React, Vite, Hono API on Node, Drizzle with SQLite/Turso, sign-in with roles |
 
 All projects are concepts with fictional brands, made to show the range of work.
 
